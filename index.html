@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidden Palma — Tropical Hideaway</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Cinzel:wght@400;500&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+ :root {
+ --palm-green: #2d5016;
+ --palm-mid: #4a7c2f;
+ --palm-light: #7aad52;
+ --sand: #e8d5b0;
+ --sand-light: #f5edd8;
+ --sand-pale: #faf6ee;
+ --coconut: #8b5e3c;
+ --gold: #c9a84c;
+ --gold-light: #e4c97a;
+ --white: #fefdfb;
+ --dark: #1a1a0e;
+ --stone: #6b6355;
+ }
+
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+
+ html { scroll-behavior: smooth; }
+
+ body {
+ font-family: 'Nunito Sans', sans-serif;
+ background: var(--sand-pale);
+ color: var(--dark);
+ overflow-x: hidden;
+ }
+
+ /* CUSTOM CURSOR */
+ body { cursor: none; }
+ .cursor {
+ width: 12px; height: 12px;
+ background: var(--gold);
+ border-radius: 50%;
+ position: fixed;
+ top: 0; left: 0;
+ pointer-events: none;
+ z-index: 99999;
+ transition: transform 0.15s ease;
+ mix-blend-mode: multiply;
+ }
+ .cursor-ring {
+ width: 36px; height: 36px;
+ border: 1px solid var(--gold);
+ border-radius: 50%;
+ position: fixed;
+ top: 0; left: 0;
+ pointer-events: none;
+ z-index: 99998;
+ transition: transform 0.35s ease, width 0.3s, height 0.3s;
+ opacity: 0.6;
+ }
+
+ /* NAV */
+ nav {
+ position: fixed;
+ top: 0; left: 0; right: 0;
+ z-index: 1000;
+ padding: 24px 48px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ transition: all 0.5s ease;
+ }
+
+ nav.scrolled {
+ background: rgba(26, 26, 14, 0.92);
+ backdrop-filter: blur(12px);
+ padding: 16px 48px;
+ }
+
+ .nav-logo {
+ font-family: 'Cinzel', serif;
+ font-size: 18px;
+ letter-spacing: 0.2em;
+ color: var(--white);
+ text-decoration: none;
+ text-transform: uppercase;
+ }
+
+ .nav-links {
+ display: flex;
+ gap: 36px;
+ list-style: none;
+ }
+
+ .nav-links a {
+ font-size: 11px;
+ letter-spacing: 0.16em;
+ text-transform: uppercase;
+ color: rgba(255,255,255,0.8);
+ text-decoration: none;
+ transition: color 0.3s;
+ font-weight: 300;
+ }
+
+ .nav-links a:hover { color: var(--gold-light); }
+
+ /* HERO */
+ .hero {
+ height: 100vh;
+ position: relative;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+ background: var(--dark);
+ }
+
+ /* Tropical gradient background */
+ .hero-bg {
+ position: absolute;
+ inset: 0;
+ background: 
+ radial-gradient(ellipse at 30% 60%, rgba(45,80,22,0.7) 0%, transparent 55%),
+ radial-gradient(ellipse at 75% 30%, rgba(74,124,47,0.4) 0%, transparent 45%),
+ radial-gradient(ellipse at 60% 80%, rgba(139,94,60,0.3) 0%, transparent 40%),
+ linear-gradient(160deg, #0d1a08 0%, #1a2e0a 40%, #0a1505 100%);
+ }
+
+ /* Animated palm leaves (CSS only) */
+ .leaf {
+ position: absolute;
+ pointer-events: none;
+ }
+
+ .leaf-1 {
+ top: -5%;
+ left: -3%;
+ width: 380px;
+ height: 380px;
+ background: radial-gradient(ellipse at center, rgba(74,124,47,0.6) 0%, transparent 70%);
+ border-radius: 50% 0 50% 0;
+ transform: rotate(-25deg);
+ animation: sway 6s ease-in-out infinite;
+ }
+
+ .leaf-2 {
+ top: -8%;
+ right: -5%;
+ width: 420px;
+ height: 320px;
+ background: radial-gradient(ellipse at center, rgba(45,80,22,0.5) 0%, transparent 70%);
+ border-radius: 0 50% 0 50%;
+ transform: rotate(20deg);
+ animation: sway 8s ease-in-out infinite reverse;
+ }
+
+ .leaf-3 {
+ bottom: 10%;
+ left: 5%;
+ width: 200px;
+ height: 300px;
+ background: radial-gradient(ellipse at center, rgba(74,124,47,0.35) 0%, transparent 70%);
+ border-radius: 50% 0 50% 0;
+ transform: rotate(15deg);
+ animation: sway 7s ease-in-out infinite 1s;
+ }
+
+ @keyframes sway {
+ 0%, 100% { transform: rotate(-25deg) scale(1); }
+ 50% { transform: rotate(-20deg) scale(1.03); }
+ }
+
+ /* Floating particles */
+ .particle {
+ position: absolute;
+ border-radius: 50%;
+ background: var(--gold);
+ opacity: 0;
+ animation: float-up 8s ease-in-out infinite;
+ }
+
+ @keyframes float-up {
+ 0% { opacity: 0; transform: translateY(0) scale(0); }
+ 20% { opacity: 0.4; transform: translateY(-20px) scale(1); }
+ 80% { opacity: 0.15; transform: translateY(-80px) scale(0.5); }
+ 100% { opacity: 0; transform: translateY(-120px) scale(0); }
+ }
+
+ .hero-content {
+ position: relative;
+ z-index: 2;
+ text-align: center;
+ padding: 0 24px;
+ }
+
+ .hero-eyebrow {
+ font-family: 'Cinzel', serif;
+ font-size: 11px;
+ letter-spacing: 0.35em;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 24px;
+ opacity: 0;
+ animation: fadeUp 1s 0.3s ease both;
+ }
+
+ .hero-title {
+ font-family: 'Playfair Display', serif;
+ font-size: clamp(52px, 10vw, 110px);
+ font-weight: 400;
+ color: var(--white);
+ line-height: 0.95;
+ letter-spacing: -0.01em;
+ margin-bottom: 8px;
+ opacity: 0;
+ animation: fadeUp 1s 0.5s ease both;
+ }
+
+ .hero-title em {
+ font-style: italic;
+ color: var(--gold-light);
+ }
+
+ .hero-subtitle {
+ font-family: 'Cinzel', serif;
+ font-size: 13px;
+ letter-spacing: 0.28em;
+ text-transform: uppercase;
+ color: rgba(255,255,255,0.5);
+ margin-top: 20px;
+ margin-bottom: 48px;
+ opacity: 0;
+ animation: fadeUp 1s 0.7s ease both;
+ }
+
+ .hero-cta {
+ display: inline-flex;
+ align-items: center;
+ gap: 14px;
+ padding: 16px 40px;
+ border: 1px solid rgba(201,168,76,0.5);
+ color: var(--gold-light);
+ text-decoration: none;
+ font-size: 11px;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ font-weight: 600;
+ transition: all 0.4s ease;
+ position: relative;
+ overflow: hidden;
+ opacity: 0;
+ animation: fadeUp 1s 0.9s ease both;
+ }
+
+ .hero-cta::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: rgba(201,168,76,0.1);
+ transform: scaleX(0);
+ transform-origin: left;
+ transition: transform 0.4s ease;
+ }
+
+ .hero-cta:hover::before { transform: scaleX(1); }
+ .hero-cta:hover { border-color: var(--gold); color: var(--white); }
+
+ .hero-scroll {
+ position: absolute;
+ bottom: 40px;
+ left: 50%;
+ transform: translateX(-50%);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 8px;
+ color: rgba(255,255,255,0.4);
+ font-size: 10px;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ animation: fadeUp 1s 1.2s ease both;
+ opacity: 0;
+ }
+
+ .scroll-line {
+ width: 1px;
+ height: 48px;
+ background: linear-gradient(to bottom, var(--gold), transparent);
+ animation: scrollPulse 2s ease-in-out infinite;
+ }
+
+ @keyframes scrollPulse {
+ 0%, 100% { opacity: 0.4; transform: scaleY(1); }
+ 50% { opacity: 1; transform: scaleY(0.7); }
+ }
+
+ /* SECTION BASE */
+ section { padding: 120px 48px; }
+
+ .section-label {
+ font-family: 'Cinzel', serif;
+ font-size: 10px;
+ letter-spacing: 0.3em;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 16px;
+ display: flex;
+ align-items: center;
+ gap: 16px;
+ }
+
+ .section-label::before {
+ content: '';
+ width: 32px;
+ height: 1px;
+ background: var(--gold);
+ opacity: 0.5;
+ }
+
+ .section-title {
+ font-family: 'Playfair Display', serif;
+ font-size: clamp(36px, 5vw, 58px);
+ font-weight: 400;
+ line-height: 1.1;
+ color: var(--dark);
+ margin-bottom: 24px;
+ }
+
+ .section-title em { font-style: italic; color: var(--palm-mid); }
+
+ /* ABOUT / INTRO */
+ .about {
+ background: var(--white);
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 80px;
+ align-items: center;
+ max-width: 1200px;
+ margin: 0 auto;
+ }
+
+ .about-text p {
+ font-size: 16px;
+ font-weight: 300;
+ line-height: 1.85;
+ color: var(--stone);
+ margin-bottom: 20px;
+ }
+
+ .about-visual {
+ position: relative;
+ }
+
+ .about-card {
+ background: linear-gradient(135deg, var(--palm-green), var(--palm-mid));
+ border-radius: 2px;
+ padding: 60px 48px;
+ color: white;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .about-card::before {
+ content: '';
+ position: absolute;
+ font-size: 120px;
+ right: -20px;
+ bottom: -20px;
+ opacity: 0.15;
+ line-height: 1;
+ }
+
+ .about-card-stat {
+ margin-bottom: 32px;
+ }
+
+ .about-card-stat .num {
+ font-family: 'Playfair Display', serif;
+ font-size: 52px;
+ font-weight: 400;
+ color: var(--gold-light);
+ line-height: 1;
+ }
+
+ .about-card-stat .label {
+ font-size: 11px;
+ letter-spacing: 0.15em;
+ text-transform: uppercase;
+ opacity: 0.7;
+ margin-top: 4px;
+ }
+
+ .about-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ background: rgba(201,168,76,0.2);
+ border: 1px solid rgba(201,168,76,0.4);
+ color: var(--gold-light);
+ padding: 8px 16px;
+ font-size: 11px;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ border-radius: 1px;
+ }
+
+ /* VIBES / ATMOSPHERE */
+ .vibes-section {
+ background: var(--dark);
+ padding: 120px 0;
+ overflow: hidden;
+ }
+
+ .vibes-header {
+ padding: 0 48px;
+ margin-bottom: 64px;
+ }
+
+ .vibes-header .section-label { color: var(--gold); }
+ .vibes-header .section-label::before { background: var(--gold); }
+ .vibes-header .section-title { color: var(--white); }
+ .vibes-header .section-title em { color: var(--gold-light); }
+
+ .vibes-grid {
+ display: grid;
+ grid-template-columns: 1.4fr 1fr 1fr;
+ grid-template-rows: auto auto;
+ gap: 3px;
+ }
+
+ .vibe-card {
+ position: relative;
+ overflow: hidden;
+ cursor: pointer;
+ }
+
+ .vibe-card:first-child {
+ grid-row: 1 / 3;
+ }
+
+ .vibe-placeholder {
+ width: 100%;
+ aspect-ratio: 4/3;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ position: relative;
+ overflow: hidden;
+ transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+ }
+
+ .vibe-card:first-child .vibe-placeholder {
+ aspect-ratio: unset;
+ height: 100%;
+ min-height: 480px;
+ }
+
+ .vibe-card:hover .vibe-placeholder { transform: scale(1.04); }
+
+ .vibe-placeholder.green-deep {
+ background: linear-gradient(145deg, #0d2206, #1a3d0a, #2d6018);
+ }
+ .vibe-placeholder.green-mid {
+ background: linear-gradient(145deg, #1a3d0a, #3a6e20, #4a8c2f);
+ }
+ .vibe-placeholder.sand-warm {
+ background: linear-gradient(145deg, #5c3d1e, #8b5e3c, #a8733a);
+ }
+ .vibe-placeholder.trop-mix {
+ background: linear-gradient(145deg, #0a2010, #1e4a18, #3a7030);
+ }
+ .vibe-placeholder.gold-warm {
+ background: linear-gradient(145deg, #3d2d0a, #6b4e1a, #9a7025);
+ }
+
+ .vibe-icon {
+ font-size: 64px;
+ margin-bottom: 16px;
+ filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+ animation: float 4s ease-in-out infinite;
+ }
+
+ .vibe-card:first-child .vibe-icon { font-size: 96px; }
+
+ @keyframes float {
+ 0%, 100% { transform: translateY(0); }
+ 50% { transform: translateY(-8px); }
+ }
+
+ .vibe-label {
+ font-family: 'Playfair Display', serif;
+ font-size: 18px;
+ color: rgba(255,255,255,0.85);
+ font-style: italic;
+ letter-spacing: 0.04em;
+ }
+
+ .vibe-card:first-child .vibe-label { font-size: 28px; }
+
+ .vibe-overlay {
+ position: absolute;
+ inset: 0;
+ background: rgba(201,168,76,0);
+ display: flex;
+ align-items: flex-end;
+ padding: 24px;
+ transition: background 0.4s ease;
+ }
+
+ .vibe-card:hover .vibe-overlay { background: rgba(201,168,76,0.08); }
+
+ .vibe-tag {
+ font-size: 10px;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: rgba(255,255,255,0);
+ transition: color 0.4s ease;
+ font-weight: 600;
+ }
+
+ .vibe-card:hover .vibe-tag { color: rgba(255,255,255,0.7); }
+
+ /* MENU SECTION */
+ .menu-section {
+ background: var(--sand-pale);
+ text-align: center;
+ }
+
+ .menu-section .section-label { justify-content: center; }
+ .menu-section .section-label::before { display: none; }
+
+ .menu-intro {
+ font-size: 15px;
+ font-weight: 300;
+ color: var(--stone);
+ max-width: 520px;
+ margin: 0 auto 64px;
+ line-height: 1.8;
+ }
+
+ .menu-categories {
+ display: flex;
+ justify-content: center;
+ gap: 12px;
+ margin-bottom: 48px;
+ flex-wrap: wrap;
+ }
+
+ .menu-tab {
+ padding: 10px 28px;
+ border: 1px solid rgba(45,80,22,0.2);
+ background: transparent;
+ font-family: 'Cinzel', serif;
+ font-size: 11px;
+ letter-spacing: 0.16em;
+ text-transform: uppercase;
+ color: var(--stone);
+ cursor: pointer;
+ transition: all 0.3s ease;
+ border-radius: 1px;
+ }
+
+ .menu-tab.active,
+ .menu-tab:hover {
+ background: var(--palm-green);
+ color: var(--white);
+ border-color: var(--palm-green);
+ }
+
+ .menu-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+ gap: 2px;
+ max-width: 1100px;
+ margin: 0 auto 48px;
+ }
+
+ .menu-item {
+ background: var(--white);
+ padding: 36px 32px;
+ text-align: left;
+ border: 1px solid rgba(168,146,109,0.08);
+ transition: all 0.3s ease;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .menu-item::after {
+ content: '';
+ position: absolute;
+ bottom: 0; left: 0; right: 0;
+ height: 2px;
+ background: linear-gradient(90deg, var(--palm-green), var(--gold));
+ transform: scaleX(0);
+ transition: transform 0.3s ease;
+ }
+
+ .menu-item:hover::after { transform: scaleX(1); }
+ .menu-item:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(45,80,22,0.08); }
+
+ .menu-item-icon { font-size: 28px; margin-bottom: 16px; }
+
+ .menu-item-name {
+ font-family: 'Playfair Display', serif;
+ font-size: 18px;
+ font-weight: 500;
+ color: var(--dark);
+ margin-bottom: 8px;
+ }
+
+ .menu-item-desc {
+ font-size: 13px;
+ font-weight: 300;
+ color: var(--stone);
+ line-height: 1.65;
+ margin-bottom: 16px;
+ }
+
+ .menu-item-price {
+ font-family: 'Cinzel', serif;
+ font-size: 13px;
+ letter-spacing: 0.1em;
+ color: var(--gold);
+ }
+
+ .menu-note {
+ font-size: 13px;
+ color: var(--stone);
+ font-weight: 300;
+ font-style: italic;
+ opacity: 0.8;
+ }
+
+ /* AREAS */
+ .areas-section {
+ background: var(--white);
+ padding: 120px 48px;
+ }
+
+ .areas-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 3px;
+ max-width: 1100px;
+ margin: 60px auto 0;
+ }
+
+ .area-card {
+ position: relative;
+ overflow: hidden;
+ min-height: 360px;
+ display: flex;
+ align-items: flex-end;
+ }
+
+ .area-bg {
+ position: absolute;
+ inset: 0;
+ transition: transform 0.6s ease;
+ }
+
+ .area-bg.indoor {
+ background: linear-gradient(145deg, #1a1a0e, #2d2d1a, #3d3520);
+ }
+
+ .area-bg.outdoor {
+ background: linear-gradient(145deg, #0a1f05, #1a3d08, #2d6015);
+ }
+
+ .area-card:hover .area-bg { transform: scale(1.05); }
+
+ .area-icon-large {
+ position: absolute;
+ top: 50%;
+ left: 50%;
+ transform: translate(-50%, -60%);
+ font-size: 80px;
+ opacity: 0.2;
+ transition: opacity 0.4s, transform 0.4s;
+ }
+
+ .area-card:hover .area-icon-large {
+ opacity: 0.35;
+ transform: translate(-50%, -65%) scale(1.1);
+ }
+
+ .area-content {
+ position: relative;
+ z-index: 1;
+ padding: 40px;
+ width: 100%;
+ background: linear-gradient(to top, rgba(10,10,5,0.85), transparent);
+ }
+
+ .area-tag {
+ font-size: 10px;
+ letter-spacing: 0.25em;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 8px;
+ font-family: 'Cinzel', serif;
+ }
+
+ .area-name {
+ font-family: 'Playfair Display', serif;
+ font-size: 30px;
+ font-weight: 400;
+ color: var(--white);
+ margin-bottom: 12px;
+ }
+
+ .area-desc {
+ font-size: 13px;
+ font-weight: 300;
+ color: rgba(255,255,255,0.65);
+ line-height: 1.7;
+ }
+
+ .area-features {
+ display: flex;
+ gap: 16px;
+ margin-top: 20px;
+ flex-wrap: wrap;
+ }
+
+ .area-feature {
+ font-size: 11px;
+ color: rgba(255,255,255,0.5);
+ display: flex;
+ align-items: center;
+ gap: 5px;
+ letter-spacing: 0.08em;
+ }
+
+ /* RESERVASI */
+ .reservasi-section {
+ background: var(--dark);
+ padding: 120px 48px;
+ text-align: center;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .reservasi-section::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: 
+ radial-gradient(ellipse at 20% 50%, rgba(45,80,22,0.3) 0%, transparent 50%),
+ radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.1) 0%, transparent 50%);
+ pointer-events: none;
+ }
+
+ .reservasi-section .section-label { justify-content: center; color: var(--gold); }
+ .reservasi-section .section-label::before { display: none; }
+ .reservasi-section .section-title { color: var(--white); }
+ .reservasi-section .section-title em { color: var(--gold-light); }
+
+ .reservasi-sub {
+ font-size: 15px;
+ font-weight: 300;
+ color: rgba(255,255,255,0.5);
+ max-width: 480px;
+ margin: 0 auto 60px;
+ line-height: 1.8;
+ }
+
+ .reservasi-form {
+ max-width: 600px;
+ margin: 0 auto;
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 16px;
+ position: relative;
+ z-index: 1;
+ }
+
+ .form-group {
+ display: flex;
+ flex-direction: column;
+ text-align: left;
+ }
+
+ .form-group.full { grid-column: 1 / -1; }
+
+ .form-group label {
+ font-size: 10px;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: rgba(255,255,255,0.4);
+ margin-bottom: 8px;
+ font-family: 'Cinzel', serif;
+ }
+
+ .form-group input,
+ .form-group select,
+ .form-group textarea {
+ background: rgba(255,255,255,0.04);
+ border: 1px solid rgba(255,255,255,0.1);
+ color: var(--white);
+ padding: 14px 18px;
+ font-family: 'Nunito Sans', sans-serif;
+ font-size: 14px;
+ font-weight: 300;
+ outline: none;
+ transition: border-color 0.3s;
+ border-radius: 1px;
+ -webkit-appearance: none;
+ }
+
+ .form-group select option { background: #1a1a0e; color: white; }
+
+ .form-group input:focus,
+ .form-group select:focus,
+ .form-group textarea:focus {
+ border-color: rgba(201,168,76,0.5);
+ }
+
+ .form-group input::placeholder,
+ .form-group textarea::placeholder {
+ color: rgba(255,255,255,0.2);
+ }
+
+ .form-group textarea { resize: none; min-height: 100px; }
+
+ .reservasi-btn {
+ grid-column: 1 / -1;
+ padding: 18px;
+ background: var(--gold);
+ color: var(--dark);
+ border: none;
+ font-family: 'Cinzel', serif;
+ font-size: 12px;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ cursor: pointer;
+ font-weight: 500;
+ transition: all 0.3s ease;
+ border-radius: 1px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 12px;
+ }
+
+ .reservasi-btn:hover {
+ background: var(--gold-light);
+ transform: translateY(-1px);
+ box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+ }
+
+ /* INFO */
+ .info-section {
+ background: var(--sand-pale);
+ padding: 80px 48px;
+ }
+
+ .info-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 2px;
+ max-width: 900px;
+ margin: 0 auto;
+ }
+
+ .info-card {
+ background: var(--white);
+ padding: 48px 36px;
+ text-align: center;
+ border: 1px solid rgba(168,146,109,0.1);
+ }
+
+ .info-icon { font-size: 32px; margin-bottom: 20px; }
+
+ .info-label {
+ font-family: 'Cinzel', serif;
+ font-size: 10px;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 12px;
+ }
+
+ .info-value {
+ font-family: 'Playfair Display', serif;
+ font-size: 16px;
+ color: var(--dark);
+ line-height: 1.7;
+ }
+
+ .info-note {
+ font-size: 12px;
+ color: var(--stone);
+ margin-top: 6px;
+ font-weight: 300;
+ }
+
+ /* FOOTER */
+ footer {
+ background: var(--dark);
+ padding: 60px 48px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: gap;
+ }
+
+ .footer-logo {
+ font-family: 'Cinzel', serif;
+ font-size: 20px;
+ letter-spacing: 0.2em;
+ color: var(--white);
+ text-transform: uppercase;
+ }
+
+ .footer-tagline {
+ font-size: 12px;
+ color: rgba(255,255,255,0.3);
+ letter-spacing: 0.1em;
+ margin-top: 6px;
+ font-style: italic;
+ font-family: 'Playfair Display', serif;
+ }
+
+ .footer-links {
+ display: flex;
+ gap: 28px;
+ }
+
+ .footer-links a {
+ font-size: 11px;
+ letter-spacing: 0.14em;
+ text-transform: uppercase;
+ color: rgba(255,255,255,0.4);
+ text-decoration: none;
+ transition: color 0.3s;
+ }
+
+ .footer-links a:hover { color: var(--gold-light); }
+
+ .footer-copy {
+ font-size: 11px;
+ color: rgba(255,255,255,0.2);
+ letter-spacing: 0.08em;
+ }
+
+ /* ANIMATIONS */
+ @keyframes fadeUp {
+ from { opacity: 0; transform: translateY(28px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+
+ .reveal {
+ opacity: 0;
+ transform: translateY(32px);
+ transition: opacity 0.8s ease, transform 0.8s ease;
+ }
+
+ .reveal.visible {
+ opacity: 1;
+ transform: translateY(0);
+ }
+
+ /* MOBILE */
+ @media (max-width: 768px) {
+ nav { padding: 20px 24px; }
+ nav.scrolled { padding: 14px 24px; }
+ .nav-links { display: none; }
+
+ section { padding: 80px 24px; }
+
+ .about { grid-template-columns: 1fr; gap: 40px; }
+ .areas-grid { grid-template-columns: 1fr; }
+ .vibes-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+ .vibe-card:first-child { grid-column: 1 / -1; grid-row: auto; }
+ .vibe-card:first-child .vibe-placeholder { min-height: 240px; }
+
+ .reservasi-form { grid-template-columns: 1fr; }
+ .info-grid { grid-template-columns: 1fr; }
+ footer { flex-direction: column; gap: 24px; text-align: center; }
+ .footer-links { justify-content: center; }
+
+ .hero-title { font-size: 52px; }
+
+ body { cursor: auto; }
+ .cursor, .cursor-ring { display: none; }
+ }
+ </style>
+</head>
+<body>
+<div class="cursor" id="cursor">
+</div>
+<div class="cursor-ring" id="cursorRing">
+</div>
+<!-- NAV -->
+<nav id="navbar">
+<a href="#" class="nav-logo">Hidden Palma</a>
+<ul class="nav-links">
+<li>
+<a href="#about">Story</a>
+</li>
+<li>
+<a href="#vibes">Suasana</a>
+</li>
+<li>
+<a href="#menu">Menu</a>
+</li>
+<li>
+<a href="#areas">Area</a>
+</li>
+<li>
+<a href="#reservasi">Reservasi</a>
+</li>
+</ul>
+</nav>
+<!-- HERO -->
+<section class="hero" id="hero">
+<div class="hero-bg">
+</div>
+<div class="leaf leaf-1">
+</div>
+<div class="leaf leaf-2">
+</div>
+<div class="leaf leaf-3">
+</div>
+<!-- Particles -->
+<div class="particle" style="width:3px;height:3px;left:20%;bottom:20%;animation-delay:0s;animation-duration:7s">
+</div>
+<div class="particle" style="width:2px;height:2px;left:35%;bottom:15%;animation-delay:1.5s;animation-duration:9s">
+</div>
+<div class="particle" style="width:4px;height:4px;left:60%;bottom:25%;animation-delay:3s;animation-duration:8s">
+</div>
+<div class="particle" style="width:2px;height:2px;left:75%;bottom:18%;animation-delay:0.8s;animation-duration:10s">
+</div>
+<div class="particle" style="width:3px;height:3px;left:50%;bottom:10%;animation-delay:2s;animation-duration:7.5s">
+</div>
+<div class="hero-content">
+<div class="hero-eyebrow">Wonotunggal · Batang</div>
+<h1 class="hero-title">Hidden<br>
+<em>Palma</em>
+</h1>
+<p class="hero-subtitle">Tropical Hideaway · Cafe & Resto</p>
+<a href="#reservasi" class="hero-cta">
+<span>
+</span>
+ Reservasi Sekarang
+ <span>
+</span>
+</a>
+</div>
+<div class="hero-scroll">
+<div class="scroll-line">
+</div>
+<span>Scroll</span>
+</div>
+</section>
+<!-- ABOUT -->
+<section id="about" style="background: var(--white); padding: 120px 48px;">
+<div class="about">
+<div class="about-text reveal">
+<div class="section-label">Our Story</div>
+<h2 class="section-title">Surga Tropis<br>yang <em>Tersembunyi</em>
+</h2>
+<p>Tersembunyi di antara pepohonan hijau Wonotunggal, Hidden Palma hadir sebagai pelarian dari hiruk-pikuk keseharian. Kami percaya bahwa makan dan ngopi seharusnya menjadi sebuah pengalaman — bukan sekadar aktivitas.</p>
+<p>Dari suasana indoor yang nyaman hingga area outdoor dengan nuansa resort tropis, setiap sudut Hidden Palma dirancang untuk memanjakan indera.</p>
+<div class="about-badge">
+<span>
+</span>
+<span>Buka Rabu – Senin · 10.00 – 20.00</span>
+</div>
+</div>
+<div class="about-visual reveal">
+<div class="about-card">
+<div class="about-card-stat">
+<div class="num">2</div>
+<div class="label">Area Unik</div>
+</div>
+<div class="about-card-stat">
+<div class="num">∞</div>
+<div class="label">Momen Tak Terlupakan</div>
+</div>
+<div class="about-card-stat" style="margin-bottom:0">
+<div class="num">1</div>
+<div class="label">Hidden Gem di Batang</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- VIBES -->
+<div class="vibes-section" id="vibes">
+<div class="vibes-header reveal">
+<div class="section-label">Suasana</div>
+<h2 class="section-title">Rasakan<br>
+<em>Atmosfernya</em>
+</h2>
+</div>
+<div class="vibes-grid">
+<div class="vibe-card">
+<div class="vibe-placeholder green-deep">
+<div class="vibe-label">Tropical Escape</div>
+</div>
+<div class="vibe-overlay">
+<span class="vibe-tag">Suasana Utama</span>
+</div>
+</div>
+<div class="vibe-card">
+<div class="vibe-placeholder green-mid">
+<div class="vibe-label">Morning Brew</div>
+</div>
+<div class="vibe-overlay">
+<span class="vibe-tag">Kopi & Minuman</span>
+</div>
+</div>
+<div class="vibe-card">
+<div class="vibe-placeholder sand-warm">
+<div class="vibe-label">Natural Wood</div>
+</div>
+<div class="vibe-overlay">
+<span class="vibe-tag">Interior</span>
+</div>
+</div>
+<div class="vibe-card">
+<div class="vibe-placeholder trop-mix">
+<div class="vibe-label">Green Oasis</div>
+</div>
+<div class="vibe-overlay">
+<span class="vibe-tag">Outdoor</span>
+</div>
+</div>
+<div class="vibe-card">
+<div class="vibe-placeholder gold-warm">
+<div class="vibe-label">Golden Hour</div>
+</div>
+<div class="vibe-overlay">
+<span class="vibe-tag">Sunset View</span>
+</div>
+</div>
+</div>
+</div>
+<!-- MENU -->
+<section class="menu-section" id="menu">
+<div class="section-label reveal">Menu Kami</div>
+<h2 class="section-title reveal">Cita Rasa yang<br>
+<em>Memanjakan</em>
+</h2>
+<p class="menu-intro reveal">Setiap sajian dibuat dengan bahan pilihan, disajikan dengan penuh perhatian.</p>
+<div class="menu-categories reveal">
+<button class="menu-tab active">Semua</button>
+<button class="menu-tab">Kopi</button>
+<button class="menu-tab">Non-Kopi</button>
+<button class="menu-tab">Mocktail</button>
+<button class="menu-tab">Makanan</button>
+</div>
+<div class="menu-grid reveal">
+<div class="menu-item">
+<div class="menu-item-name">Menu Disini</div>
+<div class="menu-item-desc">Deskripsi menu akan ditampilkan di sini</div>
+<div class="menu-item-price">Rp —</div>
+</div>
+<div class="menu-item">
+<div class="menu-item-name">Menu Disini</div>
+<div class="menu-item-desc">Deskripsi menu akan ditampilkan di sini</div>
+<div class="menu-item-price">Rp —</div>
+</div>
+<div class="menu-item">
+<div class="menu-item-name">Menu Disini</div>
+<div class="menu-item-desc">Deskripsi menu akan ditampilkan di sini</div>
+<div class="menu-item-price">Rp —</div>
+</div>
+<div class="menu-item">
+<div class="menu-item-name">Menu Disini</div>
+<div class="menu-item-desc">Deskripsi menu akan ditampilkan di sini</div>
+<div class="menu-item-price">Rp —</div>
+</div>
+<div class="menu-item">
+<div class="menu-item-name">Menu Disini</div>
+<div class="menu-item-desc">Deskripsi menu akan ditampilkan di sini</div>
+<div class="menu-item-price">Rp —</div>
+</div>
+<div class="menu-item">
+<div class="menu-item-name">Menu Disini</div>
+<div class="menu-item-desc">Deskripsi menu akan ditampilkan di sini</div>
+<div class="menu-item-price">Rp —</div>
+</div>
+</div>
+<p class="menu-note reveal">* Menu dan harga dapat berubah sewaktu-waktu</p>
+</section>
+<!-- AREAS -->
+<section class="areas-section" id="areas">
+<div class="reveal">
+<div class="section-label">Area Kami</div>
+<h2 class="section-title">Pilih Suasana<br>
+<em>Favoritmu</em>
+</h2>
+</div>
+<div class="areas-grid reveal">
+<div class="area-card">
+<div class="area-bg indoor">
+</div>
+
+<div class="area-content">
+<div class="area-tag">Area Pertama</div>
+<div class="area-name">Indoor</div>
+<div class="area-desc">Nyaman dengan AC, sofa rotan, dan dekorasi tropis yang hangat.</div>
+<div class="area-features">
+<div class="area-feature">AC</div>
+<div class="area-feature">WiFi</div>
+<div class="area-feature">Sofa Rotan</div>
+</div>
+</div>
+</div>
+<div class="area-card">
+<div class="area-bg outdoor">
+</div>
+
+<div class="area-content">
+<div class="area-tag">Area Kedua</div>
+<div class="area-name">Outdoor</div>
+<div class="area-desc">Pasir putih, bean bag, dan udara segar alam Wonotunggal.</div>
+<div class="area-features">
+<div class="area-feature">Pasir Putih</div>
+<div class="area-feature">Alam Terbuka</div>
+<div class="area-feature">Bean Bag</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- RESERVASI -->
+<section class="reservasi-section" id="reservasi">
+<div class="section-label reveal">Reservasi</div>
+<h2 class="section-title reveal">Pesan Meja<br>
+<em>Sekarang</em>
+</h2>
+<p class="reservasi-sub reveal">Pastikan pengalaman terbaikmu di Hidden Palma dengan reservasi terlebih dahulu.</p>
+<form class="reservasi-form reveal" id="reservasiForm">
+<div class="form-group">
+<label>Nama Lengkap</label>
+<input type="text" placeholder="Nama kamu">
+</div>
+<div class="form-group">
+<label>No. WhatsApp</label>
+<input type="tel" placeholder="+62...">
+</div>
+<div class="form-group">
+<label>Tanggal Kunjungan</label>
+<input type="date">
+</div>
+<div class="form-group">
+<label>Jumlah Tamu</label>
+<select>
+<option value="">Pilih jumlah</option>
+<option>1 – 2 orang</option>
+<option>3 – 5 orang</option>
+<option>6 – 10 orang</option>
+<option>10+ orang</option>
+</select>
+</div>
+<div class="form-group">
+<label>Area</label>
+<select>
+<option value="">Pilih area</option>
+<option>Indoor</option>
+<option>Outdoor</option>
+<option>Bebas / Terserah</option>
+</select>
+</div>
+<div class="form-group">
+<label>Waktu</label>
+<select>
+<option value="">Pilih waktu</option>
+<option>10.00 – 12.00</option>
+<option>12.00 – 14.00</option>
+<option>14.00 – 16.00</option>
+<option>16.00 – 18.00</option>
+<option>18.00 – 20.00</option>
+</select>
+</div>
+<div class="form-group full">
+<label>Catatan Khusus (Opsional)</label>
+<textarea placeholder="Ulang tahun, anniversary, atau request khusus...">
+</textarea>
+</div>
+<button type="button" class="reservasi-btn" onclick="kirimReservasi()">
+<span>
+</span>
+ Kirim Reservasi via WhatsApp
+ </button>
+</form>
+</section>
+<!-- INFO -->
+<section class="info-section">
+<div class="info-grid reveal">
+<div class="info-card">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" style="margin-bottom:16px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div class="info-label">Jam Buka</div>
+<div class="info-value">10.00 – 20.00</div>
+<div class="info-note">Rabu – Senin (Selasa Tutup)</div>
+</div>
+<div class="info-card">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" style="margin-bottom:16px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="info-label">Lokasi</div>
+<div class="info-value">Siwungu, Wonotunggal</div>
+<div class="info-note">Kabupaten Batang, Jawa Tengah</div>
+</div>
+<div class="info-card">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" style="margin-bottom:16px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <div class="info-label">Kontak</div>
+<div class="info-value">
+<a href="https://wa.me/6285876298650" style="color:inherit;text-decoration:none;">085876298650</a>
+</div>
+<div class="info-note">
+<a href="https://instagram.com/hiddenpalma" target="_blank" style="color:var(--gold);text-decoration:none;">@hiddenpalma</a>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div>
+<div class="footer-logo">Hidden Palma</div>
+<div class="footer-tagline">Your Tropical Hideaway</div>
+</div>
+<div class="footer-links">
+<a href="#about">Story</a>
+<a href="#menu">Menu</a>
+<a href="#reservasi">Reservasi</a>
+<a href="https://instagram.com/hiddenpalma" target="_blank">Instagram</a>
+</div>
+<div class="footer-copy">© 2025 Hidden Palma</div>
+</footer>
+<script>
+ // Custom cursor
+ const cursor = document.getElementById('cursor');
+ const ring = document.getElementById('cursorRing');
+ let mouseX = 0, mouseY = 0;
+ let ringX = 0, ringY = 0;
+
+ document.addEventListener('mousemove', e => {
+ mouseX = e.clientX;
+ mouseY = e.clientY;
+ cursor.style.transform = `translate(${mouseX - 6}px, ${mouseY - 6}px)`;
+ });
+
+ function animateRing() {
+ ringX += (mouseX - ringX - 18) * 0.12;
+ ringY += (mouseY - ringY - 18) * 0.12;
+ ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+ requestAnimationFrame(animateRing);
+ }
+ animateRing();
+
+ document.querySelectorAll('a, button, .vibe-card, .menu-item, .area-card').forEach(el => {
+ el.addEventListener('mouseenter', () => {
+ cursor.style.transform += ' scale(1.8)';
+ ring.style.width = '52px';
+ ring.style.height = '52px';
+ });
+ el.addEventListener('mouseleave', () => {
+ ring.style.width = '36px';
+ ring.style.height = '36px';
+ });
+ });
+
+ // Navbar scroll
+ window.addEventListener('scroll', () => {
+ const nav = document.getElementById('navbar');
+ nav.classList.toggle('scrolled', window.scrollY > 60);
+ });
+
+ // Scroll reveal
+ const reveals = document.querySelectorAll('.reveal');
+ const observer = new IntersectionObserver(entries => {
+ entries.forEach((entry, i) => {
+ if (entry.isIntersecting) {
+ setTimeout(() => entry.target.classList.add('visible'), i * 80);
+ }
+ });
+ }, { threshold: 0.12 });
+ reveals.forEach(el => observer.observe(el));
+
+ // Menu tabs
+ document.querySelectorAll('.menu-tab').forEach(tab => {
+ tab.addEventListener('click', () => {
+ document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+ tab.classList.add('active');
+ });
+ });
+
+ // Reservasi ke WA
+ function kirimReservasi() {
+ const form = document.getElementById('reservasiForm');
+ const inputs = form.querySelectorAll('input, select, textarea');
+ const nama = inputs[0].value || '—';
+ const wa = inputs[1].value || '—';
+ const tanggal = inputs[2].value || '—';
+ const tamu = inputs[3].value || '—';
+ const area = inputs[4].value || '—';
+ const waktu = inputs[5].value || '—';
+ const catatan = inputs[6].value || '-';
+
+ const msg = `Halo Hidden Palma! \n\nSaya ingin melakukan reservasi:\n\n Nama: ${nama}\n WA: ${wa}\n Tanggal: ${tanggal}\n Waktu: ${waktu}\n Tamu: ${tamu}\n Area: ${area}\n Catatan: ${catatan}\n\nMohon konfirmasinya, terima kasih!`;
+
+ window.open(`https://wa.me/6285876298650?text=${encodeURIComponent(msg)}`, '_blank');
+ }
+ </script>
+</body>
+</html>
